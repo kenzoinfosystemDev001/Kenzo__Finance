@@ -1,3 +1,4 @@
+import { DateRangeFilter } from '@/components/date-range-filter';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -64,14 +65,7 @@ export default async function QuotationReportsPage({ searchParams }: { searchPar
       <PageHeader title="Quotation Reports" description={`${period}. Totals add each quotation's current grand total, shown separately per currency.`} />
 
       <form method="get" className="card flex flex-wrap items-end gap-3 p-3">
-        <div>
-          <label htmlFor="r-from" className="field-label">Created from</label>
-          <input id="r-from" name="dateFrom" type="date" defaultValue={dateFrom} className="field-input h-10 w-auto" />
-        </div>
-        <div>
-          <label htmlFor="r-to" className="field-label">to</label>
-          <input id="r-to" name="dateTo" type="date" defaultValue={dateTo} className="field-input h-10 w-auto" />
-        </div>
+        <DateRangeFilter label="Created" from={dateFrom ?? null} to={dateTo ?? null} names={{ from: 'dateFrom', to: 'dateTo' }} />
         <button type="submit" className="btn-primary h-10">Apply</button>
         {(dateFrom || dateTo) && <Link href="/quotations/reports" className="btn-secondary h-10">Clear</Link>}
       </form>

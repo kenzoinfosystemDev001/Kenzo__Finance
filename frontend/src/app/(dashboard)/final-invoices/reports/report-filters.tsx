@@ -1,5 +1,6 @@
 'use client';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
 import { SearchSelect, type SearchOption } from '@/components/search-select';
@@ -35,10 +36,7 @@ export function InvoiceReportFilters({ customer }: { customer: SearchOption | nu
   return (
     <div className="card flex flex-wrap items-center gap-3 p-3" aria-busy={pending}>
       <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-        <label htmlFor="r-from">Invoice date from</label>
-        <input id="r-from" type="date" value={params.get('dateFrom') ?? ''} max={params.get('dateTo') ?? undefined} onChange={(e) => apply({ dateFrom: e.target.value || null })} className="field-input h-10 w-auto" />
-        <label htmlFor="r-to">to</label>
-        <input id="r-to" type="date" value={params.get('dateTo') ?? ''} min={params.get('dateFrom') ?? undefined} onChange={(e) => apply({ dateTo: e.target.value || null })} className="field-input h-10 w-auto" />
+        <DateRangeFilter label="Invoice date" from={params.get('dateFrom')} to={params.get('dateTo')} onChange={({ from, to }) => apply({ dateFrom: from, dateTo: to })} />
       </div>
       <div className="w-full sm:w-64">
         <SearchSelect

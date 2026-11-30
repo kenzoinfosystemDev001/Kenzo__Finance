@@ -1,5 +1,6 @@
 'use client';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useState, useTransition } from 'react';
 import { SearchSelect, type SearchOption } from '@/components/search-select';
@@ -92,14 +93,17 @@ export function DeliveryFilters({ customer }: { customer: SearchOption | null })
       {more && (
         <div className="grid grid-cols-1 gap-3 border-t border-border pt-3 md:grid-cols-4">
           {RANGES.map(([from, to, label]) => (
-            <fieldset key={from} className="min-w-0">
-              <legend className="field-label">{label}</legend>
-              <div className="flex items-center gap-2">
-                <input type="date" aria-label={`${label} from`} value={values[from]} max={values[to] || undefined} onChange={(e) => set(from, e.target.value)} className="field-input" />
-                <span className="text-sm text-ink-subtle">to</span>
-                <input type="date" aria-label={`${label} to`} value={values[to]} min={values[from] || undefined} onChange={(e) => set(to, e.target.value)} className="field-input" />
-              </div>
-            </fieldset>
+            <div key={from} className="min-w-0">
+              <DateRangeFilter
+                label={label}
+                from={values[from] || null}
+                to={values[to] || null}
+                onChange={(next) => {
+                  set(from, next.from ?? '');
+                  set(to, next.to ?? '');
+                }}
+              />
+            </div>
           ))}
           <div>
             <label htmlFor="d-transporter" className="field-label">Transporter / courier</label>

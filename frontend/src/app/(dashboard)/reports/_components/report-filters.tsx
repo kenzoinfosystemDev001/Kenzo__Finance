@@ -1,5 +1,6 @@
 'use client';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { SearchSelect, type SearchOption } from '@/components/search-select';
@@ -97,14 +98,16 @@ export function ReportFilters({
             apply({ preset: 'custom', dateFrom: from || null, dateTo: to || null });
           }}
         >
-          <label className="flex flex-col gap-1 text-sm text-ink-muted">
-            From
-            <input type="date" required value={from} max={to || undefined} onChange={(e) => setFrom(e.target.value)} className="field-input h-10 w-auto" />
-          </label>
-          <label className="flex flex-col gap-1 text-sm text-ink-muted">
-            To
-            <input type="date" required value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className="field-input h-10 w-auto" />
-          </label>
+          <DateRangeFilter
+            label="Period"
+            allowAny={false}
+            from={from || null}
+            to={to || null}
+            onChange={(next) => {
+              setFrom(next.from ?? '');
+              setTo(next.to ?? '');
+            }}
+          />
           <button type="submit" className="btn-secondary h-10" disabled={pending}>
             Apply
           </button>

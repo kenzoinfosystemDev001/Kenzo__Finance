@@ -1,5 +1,6 @@
 'use client';
-import { ExportButton } from '@/components/export-button';
+import { ExportMenu } from '@/components/export-button';
+import { DateRangeFilter } from '@/components/date-range-filter';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
@@ -94,23 +95,18 @@ export function CustomerToolbar({ categories, exportHref }: { categories: Custom
         >
           <IconRefresh size={16} /> Clear Filters
         </button>
-        {exportHref && (
-          <>
-          <ExportButton href={exportHref} label="CSV" />
-          <ExportButton href={`${exportHref}${exportHref.includes('?') ? '&' : '?'}format=xlsx`} label="Excel (.xlsx)" />
-          </>
-        )}
+        {exportHref && <ExportMenu href={exportHref} />}
       </div>
       <div className="filter-bar">
         {textInput('industry', 'Industry', 'Industry')}
         {textInput('country', 'Country', 'Country')}
         {textInput('state', 'State', 'State')}
-        <div className="filter-range flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-          <label htmlFor="c-from">Created from</label>
-          <input id="c-from" type="date" value={params.get('createdFrom') ?? ''} max={params.get('createdTo') ?? undefined} onChange={(e) => apply({ createdFrom: e.target.value || null })} className="field-input h-10 w-auto" />
-          <label htmlFor="c-to">to</label>
-          <input id="c-to" type="date" value={params.get('createdTo') ?? ''} min={params.get('createdFrom') ?? undefined} onChange={(e) => apply({ createdTo: e.target.value || null })} className="field-input h-10 w-auto" />
-        </div>
+        <DateRangeFilter
+          label="Created"
+          from={params.get('createdFrom')}
+          to={params.get('createdTo')}
+          onChange={({ from, to }) => apply({ createdFrom: from, createdTo: to })}
+        />
       </div>
     </div>
   );

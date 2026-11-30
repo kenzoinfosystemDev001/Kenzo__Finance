@@ -1,5 +1,6 @@
 'use client';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { IconDownload, IconRefresh, IconSearch } from '@/components/icons';
@@ -124,12 +125,7 @@ export function ProformaToolbar({
             emptyText="No active customers found"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-          <label htmlFor="f-dateFrom">PI date from</label>
-          <input id="f-dateFrom" type="date" value={params.get('dateFrom') ?? ''} max={params.get('dateTo') ?? undefined} onChange={(e) => apply({ dateFrom: e.target.value || null })} className="field-input h-10 w-auto" />
-          <label htmlFor="f-dateTo">to</label>
-          <input id="f-dateTo" type="date" value={params.get('dateTo') ?? ''} min={params.get('dateFrom') ?? undefined} onChange={(e) => apply({ dateTo: e.target.value || null })} className="field-input h-10 w-auto" />
-        </div>
+        <DateRangeFilter label="PI date" from={params.get('dateFrom')} to={params.get('dateTo')} onChange={({ from, to }) => apply({ dateFrom: from, dateTo: to })} />
         <form className="flex flex-wrap items-center gap-2 text-sm text-ink-muted" onSubmit={(e) => { e.preventDefault(); commitAmounts(); }}>
           <label htmlFor="f-amountMin">Total from</label>
           <input id="f-amountMin" inputMode="decimal" value={amountMin} onChange={(e) => setAmountMin(e.target.value)} onBlur={commitAmounts} className="field-input h-10 w-28" />

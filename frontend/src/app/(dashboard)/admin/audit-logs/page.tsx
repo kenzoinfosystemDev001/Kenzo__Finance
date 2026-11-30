@@ -1,3 +1,4 @@
+import { DateRangeFilter } from '@/components/date-range-filter';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
@@ -169,16 +170,7 @@ export default async function AuditLogsPage({ searchParams }: { searchParams: Pr
             <input name="actorUserId" defaultValue={filters.actorUserId ?? ''} placeholder="User ID" className="field-input h-9" />
           )}
         </label>
-        <div className="grid grid-cols-2 gap-2">
-          <label className="flex flex-col gap-1 text-xs font-medium text-ink-muted">
-            From
-            <input type="date" name="from" defaultValue={filters.from ?? ''} className="field-input h-9" />
-          </label>
-          <label className="flex flex-col gap-1 text-xs font-medium text-ink-muted">
-            To
-            <input type="date" name="to" defaultValue={filters.to ?? ''} className="field-input h-9" />
-          </label>
-        </div>
+        <DateRangeFilter label="Date" from={filters.from ?? null} to={filters.to ?? null} names={{ from: 'from', to: 'to' }} />
         {params.pageSize && <input type="hidden" name="pageSize" value={params.pageSize} />}
         <div className="flex items-end gap-2 sm:col-span-2 xl:col-span-6 xl:justify-end">
           {hasFilters && (

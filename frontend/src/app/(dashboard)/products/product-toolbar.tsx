@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { SearchSelect, type SearchOption } from '@/components/search-select';
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { IconDownload, IconRefresh, IconSearch } from '@/components/icons';
 import { searchBrandsAction } from '@/lib/vendor-actions';
 import { searchVendorsAction } from '@/lib/product-actions';
@@ -146,12 +147,12 @@ export function ProductToolbar({
           onChange={([vendor]) => apply({ vendorId: vendor?.id ?? null })}
           emptyText="No vendors found"
         />
-        <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-          <label htmlFor="created-from">Created from</label>
-          <input id="created-from" type="date" value={params.get('createdFrom') ?? ''} max={params.get('createdTo') ?? undefined} onChange={(event) => apply({ createdFrom: event.target.value || null })} className="field-input h-10 w-auto" />
-          <label htmlFor="created-to">to</label>
-          <input id="created-to" type="date" value={params.get('createdTo') ?? ''} min={params.get('createdFrom') ?? undefined} onChange={(event) => apply({ createdTo: event.target.value || null })} className="field-input h-10 w-auto" />
-        </div>
+        <DateRangeFilter
+          label="Created"
+          from={params.get('createdFrom')}
+          to={params.get('createdTo')}
+          onChange={({ from, to }) => apply({ createdFrom: from, createdTo: to })}
+        />
       </div>
     </div>
   );
