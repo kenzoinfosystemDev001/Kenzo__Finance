@@ -269,7 +269,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         ) : null}
       </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] xl:items-start">
         {canSeeVendors && (
           <div className="min-w-0">
             <SectionCard
@@ -313,7 +313,14 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
                               {vendor.businessName}
                             </Link>
                           </td>
-                          <td>{[vendor.city, vendor.state].filter(Boolean).join(', ') || '-'}</td>
+                          <td>
+                            <span
+                              className="block max-w-[14rem] truncate"
+                              title={[vendor.city, vendor.state].filter(Boolean).join(', ') || undefined}
+                            >
+                              {[vendor.city, vendor.state].filter(Boolean).join(', ') || '-'}
+                            </span>
+                          </td>
                           <td className="text-right tabular-nums">{vendor._count.products}</td>
                           <td className="whitespace-nowrap">
                             {new Date(vendor.createdAt).toLocaleDateString('en-IN', {

@@ -1,12 +1,12 @@
 import type { Metadata, Viewport } from 'next';
-import { IBM_Plex_Sans } from 'next/font/google';
+import { Inter } from 'next/font/google';
 import './globals.css';
 
 /**
- * IBM Plex Sans: a typeface designed for business software. Self-hosted by
+ * Inter: the single typeface for the whole application. Self-hosted by
  * Next.js at build time, so no request goes to Google from the browser.
  */
-const plexSans = IBM_Plex_Sans({
+const plexSans = Inter({
   subsets: ['latin'],
   weight: ['400', '500', '600', '700'],
   display: 'swap',

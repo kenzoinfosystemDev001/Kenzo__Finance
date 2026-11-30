@@ -8,22 +8,22 @@
    warning, success) are kept separate from the brand palette. */
 :root {
   /* Raw palette */
-  --ivory: 248 246 241;          /* #F8F6F1 page background */
+  --ivory: 247 247 245;          /* #F7F7F5 main workspace */
   --white: 255 255 255;          /* #FFFFFF cards, forms, tables */
-  --parchment: 242 239 232;      /* #F2EFE8 secondary surfaces */
-  --royal-ink: 27 22 58;         /* #1B163A primary text */
-  --royal-slate: 82 76 108;      /* #524C6C secondary text (AA on ivory and white) */
-  --royal: 46 36 112;            /* #2E2470 royal indigo: primary actions, headers */
-  --royal-hover: 61 48 140;      /* #3D308C */
-  --amethyst: 236 232 247;       /* #ECE8F7 soft royal tint */
-  --amethyst-hover: 222 214 242; /* #DED6F2 */
+  --parchment: 238 238 236;      /* #EEEEEC secondary surfaces */
+  --royal-ink: 34 34 34;         /* #222222 primary text */
+  --royal-slate: 102 102 102;    /* #666666 secondary text (AA on ivory and white) */
+  --royal: 36 36 36;             /* #242424 primary actions */
+  --royal-hover: 51 51 51;       /* #333333 */
+  --amethyst: 238 238 236;       /* #EEEEEC secondary surface */
+  --amethyst-hover: 228 226 222; /* #E4E2DE */
   --gold: 168 132 52;            /* #A88434 antique gold: accents, highlights */
   --gold-bright: 212 175 55;     /* #D4AF37 gold on dark backgrounds */
   --gold-subtle: 245 236 212;    /* #F5ECD4 gold tint: create actions */
   --gold-hover: 238 223 184;     /* #EEDFB8 */
   --linen: 250 234 224;          /* #FAEAE0 informational backgrounds */
-  --stone: 226 221 211;          /* #E2DDD3 light borders */
-  --heather: 150 143 168;        /* #968FA8 input borders, strong borders */
+  --stone: 228 226 222;          /* #E4E2DE light borders */
+  --heather: 206 203 197;        /* #CECBC5 input borders, strong borders */
   --violet: 108 92 210;          /* #6C5CD2 primary chart series */
 
   /* Semantic tokens */
@@ -34,7 +34,7 @@
   --border-strong: var(--heather);
   --ink: var(--royal-ink);
   --ink-muted: var(--royal-slate);
-  --ink-subtle: var(--royal-slate);
+  --ink-subtle: 146 146 146;     /* #929292 muted text, placeholders, disabled */
   --accent: var(--royal);
   --accent-hover: var(--royal-hover);
   --accent-subtle: var(--amethyst);
@@ -60,11 +60,11 @@
   --sidebar-muted: 196 189 226;  /* #C4BDE2 secondary text */
 
   /* Status colours */
-  --danger: 180 35 24;
+  --danger: 196 58 50;
   --danger-subtle: 254 243 242;
   --warning: 181 71 8;
   --warning-subtle: 255 250 235;
-  --success: 2 122 72;
+  --success: 22 134 90;
   --success-subtle: 236 253 243;
 }
 
@@ -76,6 +76,14 @@ body {
 
 body {
   -webkit-font-smoothing: antialiased;
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+/* Figures in tables and totals line up in columns. */
+.data-table,
+.data-table td,
+.data-table th {
+  font-variant-numeric: tabular-nums;
 }
 
 /* Visible keyboard focus everywhere; never removed without a replacement. */
@@ -97,7 +105,7 @@ body {
   }
 
   .field-hint {
-    @apply mt-1 text-xs text-ink-subtle;
+    @apply mt-1 text-xs text-ink-muted;
   }
 
   .field-error {
@@ -105,7 +113,7 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-md border px-3.5 py-2
+    @apply inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2
            text-sm font-medium transition-colors
            disabled:cursor-not-allowed disabled:opacity-60;
   }
