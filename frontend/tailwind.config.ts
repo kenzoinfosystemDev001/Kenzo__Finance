@@ -38,6 +38,7 @@ const config: Config = {
         'sidebar-hover': withAlpha('--sidebar-hover'),
         'sidebar-ink': withAlpha('--sidebar-ink'),
         'sidebar-strong': withAlpha('--sidebar-strong'),
+        'on-accent': withAlpha('--on-accent'),
         'sidebar-muted': withAlpha('--sidebar-muted'),
         'sidebar-active': withAlpha('--sidebar-active'),
         'sidebar-indicator': withAlpha('--sidebar-indicator'),
@@ -68,11 +69,10 @@ const config: Config = {
       },
       borderRadius: { md: '6px', lg: '8px', xl: '12px' },
       boxShadow: {
-        // Neumorphic: raised surfaces lit from the top-left, shadowed bottom-right.
-        card: '6px 6px 14px #c8c8c8, -6px -6px 14px #ffffff',
-        popover: '10px 10px 24px #c4c4c4, -8px -8px 20px #ffffff',
-        // Recessed surfaces (inputs, wells).
-        inset: 'inset 4px 4px 8px #cbcbcb, inset -4px -4px 8px #ffffff',
+        // Elevation comes from the active theme (see globals.css).
+        card: 'var(--shadow-card)',
+        popover: 'var(--shadow-popover)',
+        inset: 'var(--shadow-inset)',
       },
     },
   },

@@ -67,7 +67,256 @@
   --warning-subtle: 255 250 235;
   --success: 57 134 107;
   --success-subtle: 236 253 243;
+
+  /* Text on the accent colour, and shared elevation. Each theme redefines these. */
+  --on-accent: 255 255 255;
+  --shadow-card: 6px 6px 14px #c8c8c8, -6px -6px 14px #ffffff;
+  --shadow-popover: 10px 10px 24px #c4c4c4, -8px -8px 20px #ffffff;
+  --shadow-inset: inset 4px 4px 8px #cbcbcb, inset -4px -4px 8px #ffffff;
 }
+
+/* THEME-BLOCKS: generated from palette values */
+:root[data-theme='light'] {
+  --ivory: 241 244 248;
+  --white: 255 255 255;
+  --parchment: 232 238 245;
+  --royal-ink: 52 73 94;
+  --royal-slate: 100 116 139;
+  --royal: 52 73 94;
+  --royal-hover: 42 59 77;
+  --amethyst: 220 235 250;
+  --amethyst-hover: 201 223 245;
+  --gold: 168 132 52;
+  --gold-bright: 212 175 55;
+  --gold-subtle: 248 228 217;
+  --gold-hover: 243 213 195;
+  --linen: 220 235 250;
+  --stone: 213 222 232;
+  --heather: 184 196 210;
+  --violet: 130 114 200;
+  --canvas: 241 244 248;
+  --surface: 255 255 255;
+  --surface-muted: 232 238 245;
+  --border: 213 222 232;
+  --border-strong: 184 196 210;
+  --ink: 52 73 94;
+  --ink-muted: 100 116 139;
+  --ink-subtle: 100 116 139;
+  --accent: 52 73 94;
+  --accent-hover: 42 59 77;
+  --accent-subtle: 220 235 250;
+  --lavender-hover: 201 223 245;
+  --info-subtle: 220 235 250;
+  --highlight: 168 132 52;
+  --gold-tint: 248 228 217;
+  --gold-tint-hover: 243 213 195;
+  --sky-blue: 130 114 200;
+  --chart-primary: 52 73 94;
+  --chart-secondary: 143 184 232;
+  --chart-highlight: 181 72 93;
+  --sidebar: 52 73 94;
+  --sidebar-deep: 47 66 84;
+  --sidebar-surface: 61 82 104;
+  --sidebar-hover: 66 88 110;
+  --sidebar-active: 91 112 136;
+  --sidebar-indicator: 143 184 232;
+  --sidebar-border: 75 95 117;
+  --sidebar-ink: 226 232 240;
+  --sidebar-strong: 255 255 255;
+  --sidebar-muted: 198 210 224;
+  --danger: 180 35 24;
+  --danger-subtle: 254 243 242;
+  --warning: 180 83 9;
+  --warning-subtle: 255 250 235;
+  --success: 2 122 72;
+  --success-subtle: 236 253 243;
+  --on-accent: 255 255 255;
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
+  --shadow-popover: 0 8px 24px -4px rgba(15, 23, 42, 0.14);
+  --shadow-inset: inset 0 0 0 1px #D5DEE8;
+}
+
+:root[data-theme='dark'] {
+  --ivory: 23 25 35;
+  --white: 39 47 61;
+  --parchment: 32 37 50;
+  --royal-ink: 241 245 249;
+  --royal-slate: 166 176 192;
+  --royal: 122 167 255;
+  --royal-hover: 155 187 255;
+  --amethyst: 42 58 92;
+  --amethyst-hover: 51 65 90;
+  --gold: 201 165 78;
+  --gold-bright: 224 190 92;
+  --gold-subtle: 58 51 32;
+  --gold-hover: 74 65 40;
+  --linen: 38 50 74;
+  --stone: 57 67 84;
+  --heather: 74 85 105;
+  --violet: 122 167 255;
+  --canvas: 23 25 35;
+  --surface: 39 47 61;
+  --surface-muted: 32 37 50;
+  --border: 57 67 84;
+  --border-strong: 74 85 105;
+  --ink: 241 245 249;
+  --ink-muted: 166 176 192;
+  --ink-subtle: 138 149 168;
+  --accent: 122 167 255;
+  --accent-hover: 155 187 255;
+  --accent-subtle: 42 58 92;
+  --lavender-hover: 51 65 90;
+  --info-subtle: 38 50 74;
+  --highlight: 201 165 78;
+  --gold-tint: 58 51 32;
+  --gold-tint-hover: 74 65 40;
+  --sky-blue: 122 167 255;
+  --chart-primary: 122 167 255;
+  --chart-secondary: 224 190 92;
+  --chart-highlight: 242 139 130;
+  --sidebar: 28 33 48;
+  --sidebar-deep: 28 33 48;
+  --sidebar-surface: 35 41 55;
+  --sidebar-hover: 43 51 69;
+  --sidebar-active: 58 74 107;
+  --sidebar-indicator: 122 167 255;
+  --sidebar-border: 57 67 84;
+  --sidebar-ink: 226 232 240;
+  --sidebar-strong: 241 245 249;
+  --sidebar-muted: 166 176 192;
+  --danger: 248 113 113;
+  --danger-subtle: 59 31 37;
+  --warning: 251 191 36;
+  --warning-subtle: 58 47 23;
+  --success: 74 222 128;
+  --success-subtle: 21 51 42;
+  --on-accent: 15 23 42;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-popover: 0 12px 32px -6px rgba(0, 0, 0, 0.6);
+  --shadow-inset: inset 0 0 0 1px #394354;
+}
+
+:root[data-theme='midnight'] {
+  --ivory: 23 21 47;
+  --white: 36 32 68;
+  --parchment: 29 26 58;
+  --royal-ink: 245 243 255;
+  --royal-slate: 184 178 210;
+  --royal: 118 103 232;
+  --royal-hover: 140 127 240;
+  --amethyst: 46 42 92;
+  --amethyst-hover: 58 53 112;
+  --gold: 169 154 245;
+  --gold-bright: 196 184 250;
+  --gold-subtle: 46 42 92;
+  --gold-hover: 58 53 112;
+  --linen: 46 42 92;
+  --stone: 58 53 98;
+  --heather: 75 69 128;
+  --violet: 118 103 232;
+  --canvas: 23 21 47;
+  --surface: 36 32 68;
+  --surface-muted: 29 26 58;
+  --border: 58 53 98;
+  --border-strong: 75 69 128;
+  --ink: 245 243 255;
+  --ink-muted: 184 178 210;
+  --ink-subtle: 143 136 176;
+  --accent: 118 103 232;
+  --accent-hover: 140 127 240;
+  --accent-subtle: 46 42 92;
+  --lavender-hover: 58 53 112;
+  --info-subtle: 46 42 92;
+  --highlight: 169 154 245;
+  --gold-tint: 46 42 92;
+  --gold-tint-hover: 58 53 112;
+  --sky-blue: 118 103 232;
+  --chart-primary: 118 103 232;
+  --chart-secondary: 169 154 245;
+  --chart-highlight: 242 139 176;
+  --sidebar: 23 19 47;
+  --sidebar-deep: 23 19 47;
+  --sidebar-surface: 34 30 63;
+  --sidebar-hover: 46 42 85;
+  --sidebar-active: 118 103 232;
+  --sidebar-indicator: 169 154 245;
+  --sidebar-border: 58 53 98;
+  --sidebar-ink: 230 226 247;
+  --sidebar-strong: 245 243 255;
+  --sidebar-muted: 184 178 210;
+  --danger: 248 113 113;
+  --danger-subtle: 59 31 43;
+  --warning: 251 191 36;
+  --warning-subtle: 58 47 23;
+  --success: 74 222 128;
+  --success-subtle: 21 51 42;
+  --on-accent: 255 255 255;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-popover: 0 12px 30px -6px rgba(0, 0, 0, 0.55);
+  --shadow-inset: inset 0 0 0 1px #3A3562;
+}
+
+:root[data-theme='lavender'] {
+  --ivory: 241 239 247;
+  --white: 255 255 255;
+  --parchment: 234 231 243;
+  --royal-ink: 48 43 69;
+  --royal-slate: 119 115 138;
+  --royal: 130 114 200;
+  --royal-hover: 111 95 184;
+  --amethyst: 221 234 246;
+  --amethyst-hover: 207 224 240;
+  --gold: 168 132 52;
+  --gold-bright: 212 175 55;
+  --gold-subtle: 248 228 217;
+  --gold-hover: 243 213 195;
+  --linen: 221 234 246;
+  --stone: 227 223 238;
+  --heather: 207 201 224;
+  --violet: 130 114 200;
+  --canvas: 241 239 247;
+  --surface: 255 255 255;
+  --surface-muted: 234 231 243;
+  --border: 227 223 238;
+  --border-strong: 207 201 224;
+  --ink: 48 43 69;
+  --ink-muted: 119 115 138;
+  --ink-subtle: 142 138 160;
+  --accent: 130 114 200;
+  --accent-hover: 111 95 184;
+  --accent-subtle: 234 230 248;
+  --lavender-hover: 221 214 243;
+  --info-subtle: 221 234 246;
+  --highlight: 185 169 232;
+  --gold-tint: 248 228 217;
+  --gold-tint-hover: 243 213 195;
+  --sky-blue: 130 114 200;
+  --chart-primary: 130 114 200;
+  --chart-secondary: 185 169 232;
+  --chart-highlight: 240 168 138;
+  --sidebar: 41 36 67;
+  --sidebar-deep: 41 36 67;
+  --sidebar-surface: 54 48 86;
+  --sidebar-hover: 63 56 101;
+  --sidebar-active: 130 114 200;
+  --sidebar-indicator: 185 169 232;
+  --sidebar-border: 68 61 102;
+  --sidebar-ink: 233 229 245;
+  --sidebar-strong: 255 255 255;
+  --sidebar-muted: 185 179 208;
+  --danger: 180 35 24;
+  --danger-subtle: 254 243 242;
+  --warning: 180 83 9;
+  --warning-subtle: 255 250 235;
+  --success: 2 122 72;
+  --success-subtle: 236 253 243;
+  --on-accent: 255 255 255;
+  --shadow-card: 0 1px 2px rgba(48, 43, 69, 0.06), 0 4px 12px rgba(48, 43, 69, 0.06);
+  --shadow-popover: 0 10px 28px -6px rgba(48, 43, 69, 0.18);
+  --shadow-inset: inset 0 0 0 1px #E3DFEE;
+}
+
+/* END THEME-BLOCKS */
 
 html,
 body {
@@ -120,7 +369,7 @@ body {
   }
 
   .btn-primary {
-    @apply btn border-transparent bg-accent text-white hover:bg-accent-hover disabled:bg-border disabled:text-ink-subtle disabled:opacity-100;
+    @apply btn border-transparent bg-accent text-on-accent hover:bg-accent-hover disabled:bg-border disabled:text-ink-subtle disabled:opacity-100;
   }
 
   .btn-secondary {

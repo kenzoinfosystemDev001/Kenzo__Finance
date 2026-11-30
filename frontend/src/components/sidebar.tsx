@@ -114,7 +114,7 @@ export function Sidebar({
     'relative flex h-10 items-center gap-3 rounded-xl px-3 text-[0.92rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator/70';
   // The selected page: a solid panel with a gold edge.
   const activeRow =
-    'bg-sidebar-active text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r before:bg-sidebar-indicator';
+    'bg-sidebar-active text-on-accent before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r before:bg-sidebar-indicator';
 
   return (
     <>
