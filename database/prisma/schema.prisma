@@ -154,6 +154,14 @@ model UserProfilePhoto {
   height    Int
   sha256    String @db.VarChar(64)
 
+  // The uploaded file exactly as received (unmodified, EXIF included), kept
+  // in the configured document storage (Cloudinary when STORAGE_DRIVER=cloudinary).
+  // Null for photos uploaded before originals were kept.
+  originalStorageKey  String? @db.VarChar(255)
+  originalFilename    String? @db.VarChar(255)
+  originalMimeType    String? @db.VarChar(120)
+  originalSizeBytes   Int?
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
