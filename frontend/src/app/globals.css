@@ -49,15 +49,16 @@
   --chart-highlight: 181 72 93;  /* #B5485D deep rose */
 
   /* Navigation (sidebar and sign-in brand panel) */
-  --sidebar: 23 18 58;           /* #17123A */
-  --sidebar-deep: 34 26 82;      /* #221A52 lower gradient stop */
-  --sidebar-surface: 42 33 96;   /* #2A2160 profile and footer cards */
-  --sidebar-hover: 54 43 120;    /* #362B78 hover, expanded parent */
-  --sidebar-active: 75 59 181;   /* #4B3BB5 active item */
-  --sidebar-indicator: var(--gold-bright);
-  --sidebar-border: 58 48 112;   /* #3A3070 subtle borders */
-  --sidebar-ink: var(--white);
-  --sidebar-muted: 196 189 226;  /* #C4BDE2 secondary text */
+  --sidebar: 255 255 255;        /* #FFFFFF panel, matches the light theme */
+  --sidebar-deep: 247 247 245;   /* #F7F7F5 lower gradient stop */
+  --sidebar-surface: 247 247 245; /* #F7F7F5 profile and footer cards */
+  --sidebar-hover: 238 238 236;  /* #EEEEEC hover */
+  --sidebar-active: 36 36 36;    /* #242424 active item (white text) */
+  --sidebar-indicator: var(--gold); /* antique gold edge and focus ring */
+  --sidebar-border: 228 226 222; /* #E4E2DE subtle borders */
+  --sidebar-ink: 34 34 34;       /* #222222 navigation text */
+  --sidebar-strong: 34 34 34;    /* #222222 names and hover text */
+  --sidebar-muted: 102 102 102;  /* #666666 secondary text */
 
   /* Status colours */
   --danger: 196 58 50;
