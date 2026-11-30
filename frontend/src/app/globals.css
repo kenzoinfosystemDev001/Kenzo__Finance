@@ -8,33 +8,33 @@
    warning, success) are kept separate from the brand palette. */
 :root {
   /* Raw palette */
-  --ivory: 247 247 245;          /* #F7F7F5 main workspace */
+  --ivory: 238 238 238;          /* #F7F7F5 main workspace */
   --white: 255 255 255;          /* #FFFFFF cards, forms, tables */
-  --parchment: 238 238 236;      /* #EEEEEC secondary surfaces */
-  --royal-ink: 34 34 34;         /* #222222 primary text */
-  --royal-slate: 102 102 102;    /* #666666 secondary text (AA on ivory and white) */
-  --royal: 36 36 36;             /* #242424 primary actions */
-  --royal-hover: 51 51 51;       /* #333333 */
-  --amethyst: 238 238 236;       /* #EEEEEC secondary surface */
-  --amethyst-hover: 228 226 222; /* #E4E2DE */
+  --parchment: 234 234 234;      /* #EEEEEC secondary surfaces */
+  --royal-ink: 80 80 80;         /* #222222 primary text */
+  --royal-slate: 119 119 119;    /* #666666 secondary text (AA on ivory and white) */
+  --royal: 85 85 85;             /* #242424 primary actions */
+  --royal-hover: 70 70 70;       /* #333333 */
+  --amethyst: 234 234 234;       /* #EEEEEC secondary surface */
+  --amethyst-hover: 220 220 220; /* #E4E2DE */
   --gold: 168 132 52;            /* #A88434 antique gold: accents, highlights */
   --gold-bright: 212 175 55;     /* #D4AF37 gold on dark backgrounds */
   --gold-subtle: 245 236 212;    /* #F5ECD4 gold tint: create actions */
   --gold-hover: 238 223 184;     /* #EEDFB8 */
   --linen: 250 234 224;          /* #FAEAE0 informational backgrounds */
-  --stone: 228 226 222;          /* #E4E2DE light borders */
-  --heather: 206 203 197;        /* #CECBC5 input borders, strong borders */
+  --stone: 208 208 208;          /* #E4E2DE light borders */
+  --heather: 200 200 200;        /* #CECBC5 input borders, strong borders */
   --violet: 108 92 210;          /* #6C5CD2 primary chart series */
 
   /* Semantic tokens */
   --canvas: var(--ivory);
-  --surface: var(--white);
+  --surface: 245 245 245;
   --surface-muted: var(--parchment);
   --border: var(--stone);
   --border-strong: var(--heather);
   --ink: var(--royal-ink);
   --ink-muted: var(--royal-slate);
-  --ink-subtle: 146 146 146;     /* #929292 muted text, placeholders, disabled */
+  --ink-subtle: 153 153 153;     /* #929292 muted text, placeholders, disabled */
   --accent: var(--royal);
   --accent-hover: var(--royal-hover);
   --accent-subtle: var(--amethyst);
@@ -49,23 +49,23 @@
   --chart-highlight: 181 72 93;  /* #B5485D deep rose */
 
   /* Navigation (sidebar and sign-in brand panel) */
-  --sidebar: 255 255 255;        /* #FFFFFF panel, matches the light theme */
-  --sidebar-deep: 247 247 245;   /* #F7F7F5 lower gradient stop */
-  --sidebar-surface: 247 247 245; /* #F7F7F5 profile and footer cards */
-  --sidebar-hover: 238 238 236;  /* #EEEEEC hover */
-  --sidebar-active: 36 36 36;    /* #242424 active item (white text) */
+  --sidebar: 230 230 230;        /* #FFFFFF panel, matches the light theme */
+  --sidebar-deep: 230 230 230;   /* #F7F7F5 lower gradient stop */
+  --sidebar-surface: 245 245 245; /* #F7F7F5 profile and footer cards */
+  --sidebar-hover: 220 220 220;  /* #EEEEEC hover */
+  --sidebar-active: 85 85 85;    /* #242424 active item (white text) */
   --sidebar-indicator: var(--gold); /* antique gold edge and focus ring */
-  --sidebar-border: 228 226 222; /* #E4E2DE subtle borders */
-  --sidebar-ink: 34 34 34;       /* #222222 navigation text */
-  --sidebar-strong: 34 34 34;    /* #222222 names and hover text */
-  --sidebar-muted: 102 102 102;  /* #666666 secondary text */
+  --sidebar-border: 208 208 208; /* #E4E2DE subtle borders */
+  --sidebar-ink: 80 80 80;       /* #222222 navigation text */
+  --sidebar-strong: 80 80 80;    /* #222222 names and hover text */
+  --sidebar-muted: 119 119 119;  /* #666666 secondary text */
 
   /* Status colours */
-  --danger: 196 58 50;
+  --danger: 193 91 88;
   --danger-subtle: 254 243 242;
-  --warning: 181 71 8;
+  --warning: 197 139 66;
   --warning-subtle: 255 250 235;
-  --success: 22 134 90;
+  --success: 57 134 107;
   --success-subtle: 236 253 243;
 }
 
@@ -99,7 +99,7 @@ body {
   }
 
   .field-input {
-    @apply w-full rounded-md border border-border-strong bg-surface px-3 py-2 text-base
+    @apply w-full rounded-xl border-0 bg-surface-muted px-3 py-2 text-base shadow-inset
            text-ink placeholder:text-ink-subtle
            focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/20
            disabled:cursor-not-allowed disabled:bg-surface-muted;
@@ -114,7 +114,7 @@ body {
   }
 
   .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border px-4 py-2
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-0 px-4 py-2 shadow-card
            text-sm font-medium transition-colors
            disabled:cursor-not-allowed disabled:opacity-60;
   }

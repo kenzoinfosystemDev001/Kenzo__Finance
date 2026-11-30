@@ -68,8 +68,11 @@ const config: Config = {
       },
       borderRadius: { md: '6px', lg: '8px', xl: '12px' },
       boxShadow: {
-        card: '0 1px 2px 0 rgb(16 24 40 / 0.04), 0 1px 3px 0 rgb(16 24 40 / 0.06)',
-        popover: '0 8px 24px -4px rgb(16 24 40 / 0.12), 0 2px 6px -2px rgb(16 24 40 / 0.06)',
+        // Neumorphic: raised surfaces lit from the top-left, shadowed bottom-right.
+        card: '6px 6px 14px #c8c8c8, -6px -6px 14px #ffffff',
+        popover: '10px 10px 24px #c4c4c4, -8px -8px 20px #ffffff',
+        // Recessed surfaces (inputs, wells).
+        inset: 'inset 4px 4px 8px #cbcbcb, inset -4px -4px 8px #ffffff',
       },
     },
   },
