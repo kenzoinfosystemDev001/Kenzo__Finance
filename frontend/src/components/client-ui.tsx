@@ -1,6 +1,7 @@
 'use client';
 
-import { useEffect, useId, useRef, useState, useTransition } from 'react';
+import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition } from 'react';
+import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import type { ActionResult } from '@/lib/vendor-actions';
 import { IconAlert, IconDots, IconX } from './icons';
@@ -182,32 +183,68 @@ export interface MenuItem {
   tone?: 'default' | 'danger';
 }
 
+/**
+ * Row / toolbar "more actions" menu. The panel is rendered into document.body
+ * and positioned against the trigger, so a table's scroll container (which
+ * clips absolutely positioned children) can never hide the last items.
+ */
 export function ActionMenu({ items, label }: { items: MenuItem[]; label: string }) {
   const [open, setOpen] = useState(false);
-  const ref = useRef<HTMLDivElement>(null);
+  const [position, setPosition] = useState<{ top: number; right: number } | null>(null);
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
+
+  // Place the panel under the trigger, or above it when the viewport has no room below.
+  useLayoutEffect(() => {
+    if (!open) {
+      setPosition(null);
+      return;
+    }
+    const trigger = triggerRef.current;
+    if (!trigger) return;
+    const place = () => {
+      const rect = trigger.getBoundingClientRect();
+      const menuHeight = menuRef.current?.offsetHeight ?? items.length * 40 + 10;
+      const fitsBelow = window.innerHeight - rect.bottom >= menuHeight + 8;
+      const top = fitsBelow || rect.top < menuHeight + 8 ? rect.bottom + 4 : rect.top - menuHeight - 4;
+      setPosition({ top, right: document.documentElement.clientWidth - rect.right });
+    };
+    place();
+    window.addEventListener('resize', place);
+    return () => window.removeEventListener('resize', place);
+  }, [open, items.length]);
 
   useEffect(() => {
     if (!open) return;
-    const close = (event: MouseEvent | KeyboardEvent) => {
+    const close = (event: MouseEvent | KeyboardEvent | Event) => {
       if (event instanceof KeyboardEvent) {
         if (event.key === 'Escape') setOpen(false);
         return;
       }
-      if (!ref.current?.contains(event.target as Node)) setOpen(false);
+      // The panel is fixed to the viewport, so close it rather than let it drift when anything scrolls.
+      if (event.type === 'scroll') {
+        setOpen(false);
+        return;
+      }
+      const target = event.target as Node;
+      if (!triggerRef.current?.contains(target) && !menuRef.current?.contains(target)) setOpen(false);
     };
     document.addEventListener('mousedown', close);
     document.addEventListener('keydown', close);
+    document.addEventListener('scroll', close, true);
     return () => {
       document.removeEventListener('mousedown', close);
       document.removeEventListener('keydown', close);
+      document.removeEventListener('scroll', close, true);
     };
   }, [open]);
 
   if (items.length === 0) return null;
 
   return (
-    <div ref={ref} className="relative inline-block">
+    <>
       <button
+        ref={triggerRef}
         type="button"
         className="icon-btn border border-border"
         aria-haspopup="menu"
@@ -217,34 +254,39 @@ export function ActionMenu({ items, label }: { items: MenuItem[]; label: string 
       >
         <IconDots />
       </button>
-      {open && (
-        <div
-          role="menu"
-          className="absolute right-0 z-30 mt-1 min-w-[190px] overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-popover"
-        >
-          {items.map((item) => (
-            <button
-              key={item.label}
-              type="button"
-              role="menuitem"
-              onClick={() => {
-                setOpen(false);
-                item.onSelect();
-              }}
-              className={clsx(
-                'flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none',
-                item.tone === 'danger'
-                  ? 'text-danger hover:bg-danger-subtle focus-visible:bg-danger-subtle'
-                  : 'text-ink hover:bg-accent-subtle focus-visible:bg-accent-subtle',
-              )}
-            >
-              {item.icon}
-              {item.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+      {open &&
+        position &&
+        createPortal(
+          <div
+            ref={menuRef}
+            role="menu"
+            style={{ top: position.top, right: position.right }}
+            className="fixed z-50 min-w-[190px] overflow-hidden rounded-lg border border-border bg-surface py-1 shadow-popover"
+          >
+            {items.map((item) => (
+              <button
+                key={item.label}
+                type="button"
+                role="menuitem"
+                onClick={() => {
+                  setOpen(false);
+                  item.onSelect();
+                }}
+                className={clsx(
+                  'flex w-full items-center gap-2.5 px-3 py-2 text-left text-sm font-medium transition-colors focus-visible:outline-none',
+                  item.tone === 'danger'
+                    ? 'text-danger hover:bg-danger-subtle focus-visible:bg-danger-subtle'
+                    : 'text-ink hover:bg-accent-subtle focus-visible:bg-accent-subtle',
+                )}
+              >
+                {item.icon}
+                {item.label}
+              </button>
+            ))}
+          </div>,
+          document.body,
+        )}
+    </>
   );
 }
 
