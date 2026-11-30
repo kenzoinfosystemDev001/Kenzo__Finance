@@ -21,7 +21,6 @@ interface ImageCardProps {
   title: string;
   description?: string;
   /** What the surface looks like with no image. Shown as a colour swatch, never as a fake picture. */
-  defaultDescription: string;
   defaultSwatchClass: string;
   /** Tint shown over the image on the live surface, repeated in the preview. */
   overlayClass: string;
@@ -58,7 +57,6 @@ export function AppearanceImageCard({
   kind,
   title,
   description,
-  defaultDescription,
   defaultSwatchClass,
   overlayClass,
   defaultLabelClass,
@@ -162,9 +160,9 @@ export function AppearanceImageCard({
             ) : hasActive ? (
               <p>A custom image is shown.</p>
             ) : (
-              <p>Using the default. {defaultDescription}</p>
+              <p>Using the default.</p>
             )}
-            <p className="mt-2 text-xs text-ink-subtle">PNG, JPEG or WEBP, up to 5 MB. Wide images (at least 1920 px) look best.</p>
+            <p className="mt-2 text-xs text-ink-subtle">PNG, JPEG or WEBP, up to 5 MB.</p>
           </div>
 
           <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap">

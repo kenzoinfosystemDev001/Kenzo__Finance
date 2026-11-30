@@ -43,7 +43,6 @@ export default async function AppearancePage() {
           <AppearanceImageCard
             kind="login"
             title="Login page background"
-            defaultDescription="The solid sidebar colour is shown."
             defaultSwatchClass="bg-sidebar"
             defaultLabelClass="text-sidebar-ink"
             overlayClass="bg-sidebar/85"
@@ -55,7 +54,6 @@ export default async function AppearancePage() {
         <AppearanceImageCard
           kind="sidebar"
           title="Sidebar background"
-          defaultDescription="The solid sidebar colour is used."
           defaultSwatchClass="bg-sidebar"
           defaultLabelClass="text-sidebar-ink"
           overlayClass="bg-sidebar/85"
@@ -66,7 +64,6 @@ export default async function AppearancePage() {
         <AppearanceImageCard
           kind="workspace"
           title="Main workspace background"
-          defaultDescription="The solid workspace colour is used."
           defaultSwatchClass="bg-canvas"
           defaultLabelClass="text-ink-muted"
           overlayClass="bg-canvas/85"
