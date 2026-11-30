@@ -37,6 +37,7 @@ const config: Config = {
         sidebar: withAlpha('--sidebar'),
         'sidebar-hover': withAlpha('--sidebar-hover'),
         'sidebar-ink': withAlpha('--sidebar-ink'),
+        'sidebar-strong': withAlpha('--sidebar-strong'),
         'sidebar-muted': withAlpha('--sidebar-muted'),
         'sidebar-active': withAlpha('--sidebar-active'),
         'sidebar-indicator': withAlpha('--sidebar-indicator'),

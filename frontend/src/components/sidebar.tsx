@@ -166,7 +166,7 @@ export function Sidebar({
           >
             <BrandLogo className="h-9 w-9 shrink-0" />
             <span className={clsx('min-w-0 whitespace-nowrap text-[0.9rem] font-semibold leading-none tracking-[0.01em]', hideWhenRail)}>
-              <span className="text-white">Kenzo Infosystems</span>{' '}
+              <span className="text-sidebar-strong">Kenzo Infosystems</span>{' '}
               <span className="text-sidebar-indicator">Pvt Ltd</span>
             </span>
           </Link>
@@ -215,7 +215,7 @@ export function Sidebar({
                   <span aria-hidden className="absolute bottom-0 right-0 h-3 w-3 rounded-full bg-success ring-2 ring-sidebar" />
                 </span>
                 <span className={clsx('min-w-0 flex-1', hideWhenRail)}>
-                  <span className="block truncate text-[0.9rem] font-semibold leading-tight text-white">{user.fullName}</span>
+                  <span className="block truncate text-[0.9rem] font-semibold leading-tight text-sidebar-strong">{user.fullName}</span>
                   <span className="mt-1 block truncate text-xs capitalize leading-tight text-sidebar-muted">{primaryRole}</span>
                 </span>
                 <IconChevronDown
@@ -259,8 +259,8 @@ export function Sidebar({
                         selfActive
                           ? activeRow
                           : childActive
-                            ? 'bg-sidebar-hover/70 text-white'
-                            : 'text-sidebar-ink/85 hover:bg-sidebar-hover/70 hover:text-white',
+                            ? 'bg-sidebar-hover text-sidebar-strong'
+                            : 'text-sidebar-ink/85 hover:bg-sidebar-hover hover:text-sidebar-strong',
                       )}
                     >
                       {Icon && (
@@ -279,7 +279,7 @@ export function Sidebar({
                         aria-controls={`nav-group-${entry.href.slice(1)}`}
                         aria-label={`${open ? 'Collapse' : 'Expand'} ${entry.label}`}
                         className={clsx(
-                          'absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-ink/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator/70',
+                          'absolute right-1.5 top-1/2 inline-flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-md text-sidebar-ink/85 transition-colors hover:bg-sidebar-hover hover:text-sidebar-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator/70',
                           hideWhenRail,
                         )}
                       >
@@ -307,7 +307,7 @@ export function Sidebar({
                               className={clsx(
                                 rowBase,
                                 'h-9 text-[0.88rem]',
-                                active ? activeRow : 'text-sidebar-ink/80 hover:bg-sidebar-hover/60 hover:text-white',
+                                active ? activeRow : 'text-sidebar-ink/80 hover:bg-sidebar-hover hover:text-sidebar-strong',
                               )}
                             >
                               <span className="min-w-0 flex-1 truncate">{child.label}</span>
@@ -325,7 +325,7 @@ export function Sidebar({
 
         {/* Footer */}
         <div className={clsx('relative shrink-0 border-t border-sidebar-border/70 px-5 py-4', hideWhenRail)}>
-          <p className="text-sm font-semibold text-white">Kenzo Infosystems</p>
+          <p className="text-sm font-semibold text-sidebar-strong">Kenzo Infosystems</p>
           <p className="mt-0.5 text-xs text-sidebar-muted">Business Management</p>
         </div>
       </aside>
