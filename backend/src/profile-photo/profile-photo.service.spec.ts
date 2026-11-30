@@ -45,13 +45,22 @@ async function png(width = 300, height = 200): Promise<Buffer> {
 describe('ProfilePhotoService', () => {
   let prisma: any;
   let audit: { record: jest.Mock };
+  let storage: { save: jest.Mock; remove: jest.Mock };
   let service: ProfilePhotoService;
   const self = actor({ id: TARGET_ID, permissions: [] });
 
   beforeEach(() => {
     prisma = makePrisma({ [TARGET_ID]: { roles: [] }, [OTHER_ID]: { roles: [] }, [SUPER_ID]: { roles: ['SUPER_ADMIN'] } });
     audit = { record: jest.fn(async () => undefined) };
-    service = new ProfilePhotoService(prisma, audit as any);
+    storage = {
+      save: jest.fn(async (_buffer: Buffer, options: { originalFilename: string }) => ({
+        storageKey: `raw:profile-photos/${options.originalFilename}`,
+        checksumSha256: 'x',
+        sizeBytes: _buffer.length,
+      })),
+      remove: jest.fn(async () => undefined),
+    };
+    service = new ProfilePhotoService(prisma, audit as any, storage as any);
   });
 
   describe('upload validation', () => {

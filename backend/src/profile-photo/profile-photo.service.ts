@@ -3,6 +3,7 @@ import {
   BadRequestException,
   ForbiddenException,
   Injectable,
+  Logger,
   NotFoundException,
   PayloadTooLargeException,
   UnsupportedMediaTypeException,
@@ -15,6 +16,10 @@ import { detectFileType } from '../common/utils/file-validation';
 import { PERMISSIONS } from '../common/authz/permissions';
 import type { AuthenticatedUser } from '../common/authz/authenticated-user';
 import { assertCanManageUser } from '../users/user-rules';
+import { StorageService } from '../storage/storage.service';
+
+/** Folder for original uploads in document storage (Cloudinary when configured). */
+const ORIGINAL_FOLDER = 'profile-photos';
 
 /** Upper bound on the uploaded file, checked before any decoding. */
 export const PROFILE_PHOTO_MAX_BYTES = 2 * 1024 * 1024;
@@ -50,10 +55,27 @@ export function photoVersion(sha256: string | null | undefined): string | null {
 
 @Injectable()
 export class ProfilePhotoService {
+  private readonly logger = new Logger(ProfilePhotoService.name);
+
   constructor(
     private readonly prisma: PrismaService,
     private readonly audit: AuditService,
+    private readonly storage: StorageService,
   ) {}
+
+  /**
+   * Best-effort removal of a stored original. The photo itself has already
+   * changed, so a failure here is logged rather than failing the request.
+   */
+  private async discardOriginal(storageKey: string): Promise<void> {
+    try {
+      await this.storage.remove(storageKey);
+    } catch (error) {
+      this.logger.warn(
+        `Could not remove original profile photo ${storageKey}: ${error instanceof Error ? error.message : String(error)}`,
+      );
+    }
+  }
 
   /**
    * Validates and stores a new photo for `targetId`. The file is confirmed as
@@ -98,42 +120,72 @@ export class ProfilePhotoService {
     const target = await this.requireTarget(targetId);
     this.assertCanWrite(actor, target);
 
-    const isSelf = actor.id === targetId;
-    await this.prisma.$transaction(async (tx) => {
-      const before = await tx.userProfilePhoto.findUnique({ where: { userId: targetId }, select: { sha256: true } });
-      await tx.userProfilePhoto.upsert({
-        where: { userId: targetId },
-        create: {
-          userId: targetId,
-          data: output,
-          mimeType: OUTPUT_MIME,
-          sizeBytes: output.length,
-          width: OUTPUT_EDGE,
-          height: OUTPUT_EDGE,
-          sha256,
-        },
-        update: {
-          data: output,
-          mimeType: OUTPUT_MIME,
-          sizeBytes: output.length,
-          width: OUTPUT_EDGE,
-          height: OUTPUT_EDGE,
-          sha256,
-        },
-      });
-      await this.record(
-        {
-          actorUserId: actor.id,
-          action: before ? 'user.photo.replaced' : 'user.photo.added',
-          entityType: 'User',
-          entityId: targetId,
-          summary: isSelf ? 'Changed own profile photo' : `Changed profile photo for ${target.email}`,
-          after: { sizeBytes: output.length, width: OUTPUT_EDGE, height: OUTPUT_EDGE },
-          ...context,
-        },
-        tx,
-      );
+    // The original is kept exactly as uploaded, so it can be viewed in full.
+    // It is stored before the database write; if that write fails, it is removed again.
+    const original = await this.storage.save(file.buffer, {
+      folder: ORIGINAL_FOLDER,
+      originalFilename: file.originalname,
+      mimeType: detected.mimeType,
     });
+
+    const isSelf = actor.id === targetId;
+    let previousOriginalKey = null as string | null;
+    try {
+      await this.prisma.$transaction(async (tx) => {
+        const before = await tx.userProfilePhoto.findUnique({
+          where: { userId: targetId },
+          select: { sha256: true, originalStorageKey: true },
+        });
+        previousOriginalKey = before?.originalStorageKey ?? null;
+        const originalFields = {
+          originalStorageKey: original.storageKey,
+          originalFilename: file.originalname.slice(0, 255),
+          originalMimeType: detected.mimeType,
+          originalSizeBytes: file.buffer.length,
+        };
+        await tx.userProfilePhoto.upsert({
+          where: { userId: targetId },
+          create: {
+            userId: targetId,
+            data: output,
+            mimeType: OUTPUT_MIME,
+            sizeBytes: output.length,
+            width: OUTPUT_EDGE,
+            height: OUTPUT_EDGE,
+            sha256,
+            ...originalFields,
+          },
+          update: {
+            data: output,
+            mimeType: OUTPUT_MIME,
+            sizeBytes: output.length,
+            width: OUTPUT_EDGE,
+            height: OUTPUT_EDGE,
+            sha256,
+            ...originalFields,
+          },
+        });
+        await this.record(
+          {
+            actorUserId: actor.id,
+            action: before ? 'user.photo.replaced' : 'user.photo.added',
+            entityType: 'User',
+            entityId: targetId,
+            summary: isSelf ? 'Changed own profile photo' : `Changed profile photo for ${target.email}`,
+            after: { sizeBytes: output.length, width: OUTPUT_EDGE, height: OUTPUT_EDGE, originalSizeBytes: file.buffer.length },
+            ...context,
+          },
+          tx,
+        );
+      });
+    } catch (error) {
+      await this.discardOriginal(original.storageKey);
+      throw error;
+    }
+
+    if (previousOriginalKey && previousOriginalKey !== original.storageKey) {
+      await this.discardOriginal(previousOriginalKey);
+    }
 
     return { hasPhoto: true, version: photoVersion(sha256) };
   }
@@ -143,9 +195,15 @@ export class ProfilePhotoService {
     const target = await this.requireTarget(targetId);
     this.assertCanWrite(actor, target);
 
+    let removedOriginalKey = null as string | null;
     await this.prisma.$transaction(async (tx) => {
+      const existing = await tx.userProfilePhoto.findUnique({
+        where: { userId: targetId },
+        select: { originalStorageKey: true },
+      });
       const removed = await tx.userProfilePhoto.deleteMany({ where: { userId: targetId } });
       if (removed.count > 0) {
+        removedOriginalKey = existing?.originalStorageKey ?? null;
         await this.record(
           {
             actorUserId: actor.id,
@@ -159,6 +217,8 @@ export class ProfilePhotoService {
         );
       }
     });
+
+    if (removedOriginalKey) await this.discardOriginal(removedOriginalKey);
 
     return { hasPhoto: false, version: null };
   }
