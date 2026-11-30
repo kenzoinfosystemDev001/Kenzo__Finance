@@ -356,7 +356,7 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       {canSeeCustomers && (
         <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2 2xl:grid-cols-3">
           <div className="min-w-0">
-            <SectionCard title="Recent customers" description="Latest customers added" padded={false} actions={<ViewAll href="/customers" />}>
+            <SectionCard title="Recent customers" padded={false} actions={<ViewAll href="/customers" />}>
               {!recentCustomers ? (
                 <SectionError what="Recent customers" />
               ) : recentCustomers.items.length === 0 ? (
@@ -404,7 +404,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <div className="min-w-0">
             <SectionCard
               title="Top customers"
-              description="By issued final invoices, all time"
               padded={false}
               actions={<ViewAll href="/customers?view=top" />}
             >
@@ -421,7 +420,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
           <div className="min-w-0 lg:col-span-2 2xl:col-span-1">
             <SectionCard
               title="Favourite customers"
-              description="Marked by an administrator"
               padded={false}
               actions={<ViewAll href="/customers?view=favourite" />}
             >
@@ -443,7 +441,6 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
         <div className="mt-4">
           <SectionCard
             title="Payment due alerts"
-            description="Current position, not limited to the selected range."
             padded={false}
             actions={
               <Link href="/final-invoices?pastDueOnly=true" className="link-pill text-sm">
