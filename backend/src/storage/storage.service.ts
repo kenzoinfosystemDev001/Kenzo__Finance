@@ -1,4 +1,4 @@
-import { Inject, Injectable, Logger } from '@nestjs/common';
+import { Inject, Injectable, Logger, ServiceUnavailableException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import type { Readable } from 'node:stream';
 import {
@@ -55,7 +55,19 @@ export class StorageService {
       mimeType: options.mimeType ?? 'application/octet-stream',
     };
 
-    return this.driver.save(buffer, saveOptions);
+    try {
+      return await this.driver.save(buffer, saveOptions);
+    } catch (error) {
+      // The real provider error is logged here, with its detail. The caller
+      // gets a plain, safe message instead of a generic "unexpected error".
+      this.logger.error(
+        `Saving to ${this.driver.name} storage failed: ${error instanceof Error ? error.message : String(error)}`,
+        error instanceof Error ? error.stack : undefined,
+      );
+      throw new ServiceUnavailableException(
+        `The file could not be stored (${this.driver.name} storage). Try again, or ask an administrator to check the storage settings.`,
+      );
+    }
   }
 
   async createReadStream(storageKey: string): Promise<Readable> {
