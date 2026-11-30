@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { IconDownload, IconRefresh, IconSearch } from '@/components/icons';
 import { SearchSelect, type SearchOption } from '@/components/search-select';
@@ -89,12 +90,12 @@ export function FinalInvoiceToolbar({
 
   const statusOptions = [...FINAL_INVOICE_STATUS_GROUPS, ...FINAL_INVOICE_STATUSES.map((s) => ({ value: s, label: FINAL_INVOICE_STATUS_LABELS[s] }))];
   const dateRange = (fromKey: string, toKey: string, label: string) => (
-    <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-      <label htmlFor={`f-${fromKey}`}>{label} from</label>
-      <input id={`f-${fromKey}`} type="date" value={params.get(fromKey) ?? ''} max={params.get(toKey) ?? undefined} onChange={(e) => apply({ [fromKey]: e.target.value || null })} className="field-input h-10 w-auto" />
-      <label htmlFor={`f-${toKey}`}>to</label>
-      <input id={`f-${toKey}`} type="date" value={params.get(toKey) ?? ''} min={params.get(fromKey) ?? undefined} onChange={(e) => apply({ [toKey]: e.target.value || null })} className="field-input h-10 w-auto" />
-    </div>
+    <DateRangeFilter
+      label={label}
+      from={params.get(fromKey)}
+      to={params.get(toKey)}
+      onChange={({ from, to }) => apply({ [fromKey]: from, [toKey]: to })}
+    />
   );
 
   return (

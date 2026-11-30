@@ -1,3 +1,4 @@
+import { DateRangeFilter } from '@/components/date-range-filter';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { apiFetch, ApiError, queryString } from '@/lib/api';
@@ -22,7 +23,7 @@ export default async function PaymentReportsPage({ searchParams }: { searchParam
   return (
     <div className="space-y-5">
       <div className="flex items-center justify-between"><div><h1 className="text-xl font-bold text-ink">Payment Reports</h1><p className="text-sm text-ink-muted">Database-driven payment and outstanding balances.</p></div><Link href="/payments" className="btn-secondary">Payment Register</Link></div>
-      <form className="card grid gap-3 p-4 md:grid-cols-5"><label className="text-sm">From<input name="dateFrom" type="date" defaultValue={params.dateFrom} className="form-input mt-1 w-full" /></label><label className="text-sm">To<input name="dateTo" type="date" defaultValue={params.dateTo} className="form-input mt-1 w-full" /></label><label className="text-sm">Customer ID<input name="customerId" defaultValue={params.customerId} className="form-input mt-1 w-full" /></label><label className="text-sm">Method<input name="method" defaultValue={params.method} className="form-input mt-1 w-full" /></label><button className="btn-secondary self-end" type="submit">Filter</button></form>
+      <form className="card grid gap-3 p-4 md:grid-cols-5"><DateRangeFilter label="Date" from={params.dateFrom ?? null} to={params.dateTo ?? null} names={{ from: 'dateFrom', to: 'dateTo' }} /><label className="text-sm">Customer ID<input name="customerId" defaultValue={params.customerId} className="form-input mt-1 w-full" /></label><label className="text-sm">Method<input name="method" defaultValue={params.method} className="form-input mt-1 w-full" /></label><button className="btn-secondary self-end" type="submit">Filter</button></form>
       <div className="grid gap-5 lg:grid-cols-2">
         <ReportTable title="Daily Payments" headers={['Date','Currency','Count','Total']} rows={reports.daily.map((r: any) => [r.key,r.currency,r.count,formatMoney(r.total,r.currency)])}/>
         <ReportTable title="Monthly Payments" headers={['Month','Currency','Count','Total']} rows={reports.monthly.map((r: any) => [r.key,r.currency,r.count,formatMoney(r.total,r.currency)])}/>

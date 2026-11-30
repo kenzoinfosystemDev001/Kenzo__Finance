@@ -1,3 +1,4 @@
+import { DateRangeFilter } from '@/components/date-range-filter';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { apiFetch, ApiError, queryString } from '@/lib/api';
@@ -151,14 +152,7 @@ export default async function SalesHistoryPage({
             ))}
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-ink-muted">
-          From
-          <input type="date" name="dateFrom" defaultValue={scope.dateFrom ?? ''} className="field-input h-9" />
-        </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-ink-muted">
-          To
-          <input type="date" name="dateTo" defaultValue={scope.dateTo ?? ''} className="field-input h-9" />
-        </label>
+        <DateRangeFilter label="Date" from={scope.dateFrom ?? null} to={scope.dateTo ?? null} names={{ from: 'dateFrom', to: 'dateTo' }} />
         <label className="flex flex-col gap-1 text-xs font-medium text-ink-muted">
           View
           <select name="view" defaultValue={view} className="field-input h-9">

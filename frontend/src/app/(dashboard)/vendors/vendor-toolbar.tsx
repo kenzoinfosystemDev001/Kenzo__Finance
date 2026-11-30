@@ -1,5 +1,5 @@
 'use client';
-import { ExportButton } from '@/components/export-button';
+import { ExportMenu } from '@/components/export-button';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
@@ -149,12 +149,7 @@ export function VendorToolbar({
           Clear Filters
         </button>
 
-        {exportHref && (
-          <>
-            <ExportButton href={exportHref} label="CSV" />
-            <ExportButton href={`${exportHref}${exportHref.includes('?') ? '&' : '?'}format=xlsx`} label="Excel (.xlsx)" />
-          </>
-        )}
+        {exportHref && <ExportMenu href={exportHref} />}
       </div>
     </div>
   );

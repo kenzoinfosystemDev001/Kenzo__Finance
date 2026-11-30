@@ -1,5 +1,6 @@
 'use client';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useTransition } from 'react';
 import { SearchSelect } from '@/components/search-select';
@@ -55,12 +56,12 @@ export function FollowUpFilters({ assignees, customer }: { assignees: EnquiryAss
         onChange={(next) => apply({ customerId: next[0]?.id ?? null })}
         emptyText="No customers found"
       />
-      <div className="filter-range flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-        <label htmlFor="fu-from">{view === 'completed' ? 'Follow-up date' : 'Next follow-up'} from</label>
-        <input id="fu-from" type="date" value={params.get('dateFrom') ?? ''} max={params.get('dateTo') ?? undefined} onChange={(e) => apply({ dateFrom: e.target.value || null })} className="field-input h-10 w-auto" />
-        <label htmlFor="fu-to">to</label>
-        <input id="fu-to" type="date" value={params.get('dateTo') ?? ''} min={params.get('dateFrom') ?? undefined} onChange={(e) => apply({ dateTo: e.target.value || null })} className="field-input h-10 w-auto" />
-      </div>
+      <DateRangeFilter
+        label={view === 'completed' ? 'Follow-up date' : 'Next follow-up'}
+        from={params.get('dateFrom')}
+        to={params.get('dateTo')}
+        onChange={({ from, to }) => apply({ dateFrom: from, dateTo: to })}
+      />
       <button
         type="button"
         className="btn-secondary h-10"

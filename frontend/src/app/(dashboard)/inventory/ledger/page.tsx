@@ -1,3 +1,4 @@
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { BUSINESS_TIME_ZONE } from '@/lib/vendor-labels';
 import type { Metadata } from 'next';
 import Link from 'next/link';
@@ -91,31 +92,7 @@ export default async function StockLedgerPage({
             </select>
           </div>
 
-          <div className="w-40">
-            <label htmlFor="from" className="field-label">
-              From
-            </label>
-            <input
-              id="from"
-              name="from"
-              type="date"
-              defaultValue={params.from ?? ''}
-              className="field-input"
-            />
-          </div>
-
-          <div className="w-40">
-            <label htmlFor="to" className="field-label">
-              To
-            </label>
-            <input
-              id="to"
-              name="to"
-              type="date"
-              defaultValue={params.to ?? ''}
-              className="field-input"
-            />
-          </div>
+          <DateRangeFilter label="Date" from={params.from ?? null} to={params.to ?? null} names={{ from: 'from', to: 'to' }} />
 
           {params.productId && (
             <input type="hidden" name="productId" value={params.productId} />

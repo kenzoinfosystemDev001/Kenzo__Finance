@@ -1,6 +1,7 @@
 'use client';
 
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { IconDownload, IconRefresh, IconSearch } from '@/components/icons';
 import { SearchSelect, type SearchOption } from '@/components/search-select';
@@ -90,12 +91,12 @@ export function QuotationToolbar({
 
   const statusOptions = [...QUOTATION_STATUS_GROUPS, ...QUOTATION_STATUSES.map((s) => ({ value: s, label: QUOTATION_STATUS_LABELS[s] }))];
   const dateRange = (fromKey: string, toKey: string, label: string) => (
-    <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-      <label htmlFor={`f-${fromKey}`}>{label}</label>
-      <input id={`f-${fromKey}`} type="date" value={params.get(fromKey) ?? ''} max={params.get(toKey) ?? undefined} onChange={(e) => apply({ [fromKey]: e.target.value || null })} className="field-input h-10 w-auto" />
-      <label htmlFor={`f-${toKey}`}>to</label>
-      <input id={`f-${toKey}`} type="date" value={params.get(toKey) ?? ''} min={params.get(fromKey) ?? undefined} onChange={(e) => apply({ [toKey]: e.target.value || null })} className="field-input h-10 w-auto" />
-    </div>
+    <DateRangeFilter
+      label={label}
+      from={params.get(fromKey)}
+      to={params.get(toKey)}
+      onChange={({ from, to }) => apply({ [fromKey]: from, [toKey]: to })}
+    />
   );
 
   return (
@@ -138,16 +139,19 @@ export function QuotationToolbar({
           onChange={(next) => apply({ customerId: next[0]?.id ?? null })}
           emptyText="No active customers found"
         />
-        {dateRange('dateFrom', 'dateTo', 'Created from')}
-        {dateRange('validFrom', 'validTo', 'Valid until from')}
+        {dateRange('dateFrom', 'dateTo', 'Created')}
+        {dateRange('validFrom', 'validTo', 'Valid until')}
       </div>
       <div className="flex flex-wrap items-center gap-3">
-        <form className="flex flex-wrap items-center gap-2 text-sm text-ink-muted" onSubmit={(e) => { e.preventDefault(); commitAmounts(); }}>
-          <label htmlFor="f-amountMin">Total from</label>
-          <input id="f-amountMin" inputMode="decimal" value={amountMin} onChange={(e) => setAmountMin(e.target.value)} onBlur={commitAmounts} className="field-input h-10 w-32" />
-          <label htmlFor="f-amountMax">to</label>
-          <input id="f-amountMax" inputMode="decimal" value={amountMax} onChange={(e) => setAmountMax(e.target.value)} onBlur={commitAmounts} className="field-input h-10 w-32" />
-          {amountError && <span className="text-danger">{amountError}</span>}
+        {/* Total range: one recessed field with From and To, like the date range. */}
+        <form className="flex flex-wrap items-center gap-2" onSubmit={(e) => { e.preventDefault(); commitAmounts(); }}>
+          <div role="group" aria-label="Total amount range" className="flex h-10 items-center overflow-hidden rounded-xl bg-surface-muted text-sm text-ink-muted shadow-inset">
+            <label htmlFor="f-amountMin" className="pl-3 pr-1.5 text-xs font-medium">Total</label>
+            <input id="f-amountMin" aria-label="Total from" inputMode="decimal" placeholder="From" value={amountMin} onChange={(e) => setAmountMin(e.target.value)} onBlur={commitAmounts} className="h-full w-24 min-w-0 bg-transparent px-2 text-sm text-ink placeholder:text-ink-subtle focus:outline-none" />
+            <span aria-hidden className="text-ink-subtle">–</span>
+            <input id="f-amountMax" aria-label="Total to" inputMode="decimal" placeholder="To" value={amountMax} onChange={(e) => setAmountMax(e.target.value)} onBlur={commitAmounts} className="h-full w-24 min-w-0 bg-transparent px-2 pr-3 text-sm text-ink placeholder:text-ink-subtle focus:outline-none" />
+          </div>
+          {amountError && <span className="text-sm text-danger">{amountError}</span>}
         </form>
         <label className="flex items-center gap-2 text-sm text-ink">
           <input

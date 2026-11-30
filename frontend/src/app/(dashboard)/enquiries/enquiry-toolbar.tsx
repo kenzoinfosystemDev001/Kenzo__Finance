@@ -1,5 +1,6 @@
 'use client';
 
+import { DateRangeFilter } from '@/components/date-range-filter';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useCallback, useEffect, useState, useTransition } from 'react';
 import { IconDownload, IconRefresh, IconSearch } from '@/components/icons';
@@ -94,12 +95,7 @@ export function EnquiryToolbar({
       <div className="filter-bar">
         {select('sourceId', 'Source', sources.map((s) => ({ value: s.id, label: s.isActive ? s.name : `${s.name} (inactive)` })), 'Source')}
         {select('assignedToId', 'Assigned to', assignees.map((a) => ({ value: a.id, label: a.fullName })), 'Assigned To')}
-        <div className="filter-range flex flex-wrap items-center gap-2 text-sm text-ink-muted">
-          <label htmlFor="e-from">Enquiry date from</label>
-          <input id="e-from" type="date" value={params.get('dateFrom') ?? ''} max={params.get('dateTo') ?? undefined} onChange={(e) => apply({ dateFrom: e.target.value || null })} className="field-input h-10 w-auto" />
-          <label htmlFor="e-to">to</label>
-          <input id="e-to" type="date" value={params.get('dateTo') ?? ''} min={params.get('dateFrom') ?? undefined} onChange={(e) => apply({ dateTo: e.target.value || null })} className="field-input h-10 w-auto" />
-        </div>
+        <DateRangeFilter label="Enquiry date" from={params.get('dateFrom')} to={params.get('dateTo')} onChange={({ from, to }) => apply({ dateFrom: from, dateTo: to })} />
         <label className="flex items-center gap-2 text-sm text-ink">
           <input
             type="checkbox"

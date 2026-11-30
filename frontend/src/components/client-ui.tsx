@@ -4,7 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState, useTransition } fr
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
 import type { ActionResult } from '@/lib/vendor-actions';
-import { IconAlert, IconDots, IconX } from './icons';
+import { IconAlert, IconChevronDown, IconDots, IconX } from './icons';
 
 /**
  * Interactive building blocks shared by the vendor screens. Server-only
@@ -188,7 +188,20 @@ export interface MenuItem {
  * and positioned against the trigger, so a table's scroll container (which
  * clips absolutely positioned children) can never hide the last items.
  */
-export function ActionMenu({ items, label }: { items: MenuItem[]; label: string }) {
+export function ActionMenu({
+  items,
+  label,
+  triggerLabel,
+  triggerIcon,
+  disabled = false,
+}: {
+  items: MenuItem[];
+  label: string;
+  /** Shows a text button (e.g. "Export") instead of the three-dot icon. */
+  triggerLabel?: string;
+  triggerIcon?: React.ReactNode;
+  disabled?: boolean;
+}) {
   const [open, setOpen] = useState(false);
   const [position, setPosition] = useState<{ top: number; right: number } | null>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -246,13 +259,22 @@ export function ActionMenu({ items, label }: { items: MenuItem[]; label: string 
       <button
         ref={triggerRef}
         type="button"
-        className="icon-btn border border-border"
+        className={triggerLabel ? 'btn-secondary h-10' : 'icon-btn border border-border'}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={label}
+        disabled={disabled}
         onClick={() => setOpen((value) => !value)}
       >
-        <IconDots />
+        {triggerLabel ? (
+          <>
+            {triggerIcon}
+            {triggerLabel}
+            <IconChevronDown size={14} className={open ? 'rotate-180' : undefined} />
+          </>
+        ) : (
+          <IconDots />
+        )}
       </button>
       {open &&
         position &&
