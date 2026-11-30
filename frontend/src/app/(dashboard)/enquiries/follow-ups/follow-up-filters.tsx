@@ -37,7 +37,7 @@ export function FollowUpFilters({ assignees, customer }: { assignees: EnquiryAss
   const view = params.get('view');
 
   return (
-    <div className="card grid grid-cols-1 gap-3 p-3 md:grid-cols-2 xl:grid-cols-[220px_minmax(0,280px)_auto_auto]" aria-busy={pending}>
+    <div className="card filter-bar p-3" aria-busy={pending}>
       <div>
         <label htmlFor="fu-assigned" className="sr-only">Assigned employee</label>
         <select id="fu-assigned" value={params.get('assignedToId') ?? ''} onChange={(e) => apply({ assignedToId: e.target.value || null })} className="field-input h-10">
@@ -55,7 +55,7 @@ export function FollowUpFilters({ assignees, customer }: { assignees: EnquiryAss
         onChange={(next) => apply({ customerId: next[0]?.id ?? null })}
         emptyText="No customers found"
       />
-      <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted md:col-span-2 xl:col-span-1">
+      <div className="filter-range flex flex-wrap items-center gap-2 text-sm text-ink-muted">
         <label htmlFor="fu-from">{view === 'completed' ? 'Follow-up date' : 'Next follow-up'} from</label>
         <input id="fu-from" type="date" value={params.get('dateFrom') ?? ''} max={params.get('dateTo') ?? undefined} onChange={(e) => apply({ dateFrom: e.target.value || null })} className="field-input h-10 w-auto" />
         <label htmlFor="fu-to">to</label>

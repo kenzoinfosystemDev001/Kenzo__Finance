@@ -34,10 +34,10 @@ export function UserToolbar({ roles }: { roles: Array<{ code: string; name: stri
 
   return (
     <div className="card p-3" aria-busy={pending}>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_180px_220px_auto]">
+      <div className="filter-bar">
         <form
           role="search"
-          className="relative md:col-span-2 xl:col-span-1"
+          className="relative"
           onSubmit={(event) => {
             event.preventDefault();
             apply({ search: search.trim() || null });
