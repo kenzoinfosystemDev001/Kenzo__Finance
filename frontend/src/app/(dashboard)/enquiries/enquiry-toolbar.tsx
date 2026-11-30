@@ -64,8 +64,8 @@ export function EnquiryToolbar({
 
   return (
     <div className="card space-y-3 p-3" aria-busy={pending}>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_200px_150px_auto_auto]">
-        <form role="search" className="relative md:col-span-2 xl:col-span-1" onSubmit={(e) => { e.preventDefault(); commitSearch(); }}>
+      <div className="filter-bar">
+        <form role="search" className="relative" onSubmit={(e) => { e.preventDefault(); commitSearch(); }}>
           <label htmlFor="enquiry-search" className="sr-only">Search enquiries</label>
           <IconSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
           <input
@@ -91,10 +91,10 @@ export function EnquiryToolbar({
           <a href={exportHref} className="btn-secondary h-10"><IconDownload size={16} /> Export</a>
         )}
       </div>
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-[repeat(2,minmax(0,200px))_auto_auto]">
+      <div className="filter-bar">
         {select('sourceId', 'Source', sources.map((s) => ({ value: s.id, label: s.isActive ? s.name : `${s.name} (inactive)` })), 'Source')}
         {select('assignedToId', 'Assigned to', assignees.map((a) => ({ value: a.id, label: a.fullName })), 'Assigned To')}
-        <div className="flex flex-wrap items-center gap-2 text-sm text-ink-muted sm:col-span-2 xl:col-span-1">
+        <div className="filter-range flex flex-wrap items-center gap-2 text-sm text-ink-muted">
           <label htmlFor="e-from">Enquiry date from</label>
           <input id="e-from" type="date" value={params.get('dateFrom') ?? ''} max={params.get('dateTo') ?? undefined} onChange={(e) => apply({ dateFrom: e.target.value || null })} className="field-input h-10 w-auto" />
           <label htmlFor="e-to">to</label>

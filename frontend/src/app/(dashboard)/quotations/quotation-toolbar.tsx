@@ -100,8 +100,8 @@ export function QuotationToolbar({
 
   return (
     <div className="card space-y-3 p-3" aria-busy={pending}>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_220px_220px_auto_auto]">
-        <form role="search" className="relative md:col-span-2 xl:col-span-1" onSubmit={(e) => { e.preventDefault(); commitSearch(); }}>
+      <div className="filter-bar">
+        <form role="search" className="relative" onSubmit={(e) => { e.preventDefault(); commitSearch(); }}>
           <label htmlFor="quotation-search" className="sr-only">Search quotations</label>
           <IconSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
           <input
@@ -127,7 +127,7 @@ export function QuotationToolbar({
           <a href={exportHref} className="btn-secondary h-10"><IconDownload size={16} /> Export CSV</a>
         )}
       </div>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[260px_auto_auto]">
+      <div className="filter-bar">
         <SearchSelect
           label="Customer"
           hideLabel

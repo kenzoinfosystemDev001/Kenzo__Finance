@@ -91,8 +91,8 @@ export function ProformaToolbar({
 
   return (
     <div className="card space-y-3 p-3" aria-busy={pending}>
-      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-[minmax(0,1fr)_200px_200px_auto_auto]">
-        <form role="search" className="relative md:col-span-2 xl:col-span-1" onSubmit={(e) => { e.preventDefault(); commitSearch(); }}>
+      <div className="filter-bar">
+        <form role="search" className="relative" onSubmit={(e) => { e.preventDefault(); commitSearch(); }}>
           <label htmlFor="pi-search" className="sr-only">Search proforma invoices</label>
           <IconSearch className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-ink-subtle" />
           <input

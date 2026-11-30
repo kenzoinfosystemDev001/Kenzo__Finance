@@ -492,7 +492,7 @@ async function TransactionsTab({
           ) : payments ? (
             <div className="space-y-4 p-5">
               {payments.totals.map((total) => (
-                <div key={total.currency} className="grid grid-cols-3 gap-3 rounded-lg border border-border p-4 text-sm">
+                <div key={total.currency} className="grid grid-cols-1 gap-3 rounded-lg border border-border p-4 text-sm sm:grid-cols-3">
                   <div><p className="text-ink-subtle">Invoiced</p><p className="font-semibold text-ink">{formatMoney(total.invoiced, total.currency)}</p></div>
                   <div><p className="text-ink-subtle">Verified Payments</p><p className="font-semibold text-success">{formatMoney(total.verifiedPayments, total.currency)}</p></div>
                   <div><p className="text-ink-subtle">Outstanding</p><p className="font-semibold text-ink">{formatMoney(total.outstanding, total.currency)}</p></div>

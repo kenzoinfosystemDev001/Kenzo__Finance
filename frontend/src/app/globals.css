@@ -192,6 +192,53 @@ body {
            hover:border-black/25 hover:bg-white active:bg-white/90;
   }
 
+  /* ---------------------------------------------------------------------
+     Filter / search toolbars. One layout for every module, so controls
+     never overflow their card at any width:
+       - the search box grows to take the free space;
+       - each filter (select, picker) takes 10-16rem;
+       - buttons (Clear filters, exports) keep their natural size and are
+         grouped at the right end of the row;
+       - when the row is full, whole controls wrap to the next row.
+     --------------------------------------------------------------------- */
+  .filter-bar {
+    @apply flex min-w-0 flex-wrap items-start gap-3;
+  }
+
+  .filter-bar > * {
+    flex: 1 1 11rem;
+    min-width: min(100%, 10rem);
+    max-width: 16rem;
+  }
+
+  .filter-bar > [role='search'],
+  .filter-bar > .filter-search {
+    flex: 3 1 16rem;
+    max-width: none;
+  }
+
+  /* Date ranges and checkbox groups keep their natural width. */
+  .filter-bar > .filter-range {
+    flex: 0 1 auto;
+    max-width: 100%;
+  }
+
+  /* Buttons, export buttons (rendered in a <span>) and explicit groups. */
+  .filter-bar > :is(button, a, span, .filter-actions) {
+    flex: 0 0 auto;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* The first button after the fields starts the right-aligned action group. */
+  .filter-bar > :not(button, a, span, .filter-actions, .filter-range) + :is(button, a, span, .filter-actions) {
+    margin-left: auto;
+  }
+
+  .filter-actions {
+    @apply flex flex-wrap items-start gap-2;
+  }
+
   /* Sortable column headings, on the dark table header. */
   .sort-link {
     @apply -mx-1.5 inline-flex cursor-pointer items-center gap-1 whitespace-nowrap rounded-md bg-white/10 px-1.5 py-0.5
