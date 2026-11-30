@@ -9,38 +9,13 @@ import { BackgroundImage } from './background-image';
 import { BrandLogo } from './brand-logo';
 import { useSidebar } from './sidebar-context';
 import { UserAvatar } from './user-avatar';
-import {
-  IconArchive,
-  IconBox,
-  IconChart,
-  IconChevronDown,
-  IconChevronLeft,
-  IconClock,
-  IconFile,
-  IconHandshake,
-  IconHome,
-  IconImage,
-  IconInbox,
-  IconInvoice,
-  IconQuote,
-  IconSettings,
-  IconShield,
-  IconTag,
-  IconTruck,
-  IconUsers,
-  IconWallet,
-  IconWarehouse,
-  IconX,
-} from './icons';
-
-type NavIcon = (props: { size?: number; className?: string }) => React.ReactNode;
+import { IconChevronDown, IconChevronLeft, IconX } from './icons';
 
 interface NavLink {
   label: string;
   href: string;
   /** Shown only to users holding this permission; omitted = everyone. */
   permission?: string;
-  icon?: NavIcon;
 }
 
 interface NavEntry extends NavLink {
@@ -50,38 +25,36 @@ interface NavEntry extends NavLink {
   adminSection?: boolean;
 }
 
-/** The single source of the main navigation: order, routes, icons and permissions. */
+/** The single source of the main navigation: order, routes and permissions. */
 const NAV: NavEntry[] = [
-  { label: 'Dashboard', href: '/dashboard', icon: IconHome },
-  { label: 'Vendor Management', href: '/vendors', permission: 'vendor.read', icon: IconHandshake },
+  { label: 'Dashboard', href: '/dashboard' },
+  { label: 'Vendor Management', href: '/vendors', permission: 'vendor.read' },
   {
     label: 'Product Management',
     href: '/products',
     permission: 'product.read',
-    icon: IconBox,
     children: [
-      { label: 'Brands', href: '/companies', permission: 'company.read', icon: IconTag },
-      { label: 'Inventory', href: '/inventory', permission: 'stock.read', icon: IconWarehouse },
+      { label: 'Brands', href: '/companies', permission: 'company.read' },
+      { label: 'Inventory', href: '/inventory', permission: 'stock.read' },
     ],
   },
-  { label: 'Customer Management', href: '/customers', permission: 'customer.read', icon: IconUsers },
-  { label: 'Enquiry Management', href: '/enquiries', permission: 'enquiry.read', icon: IconInbox },
-  { label: 'Quotation Management', href: '/quotations', permission: 'quotation.read', icon: IconQuote },
-  { label: 'Proforma Invoice', href: '/proforma-invoices', permission: 'proforma.read', icon: IconInvoice },
-  { label: 'Final Invoice', href: '/final-invoices', permission: 'invoice.read', icon: IconFile },
-  { label: 'Payment Management', href: '/payments', permission: 'payment.read', icon: IconWallet },
-  { label: 'Delivery Management', href: '/deliveries', permission: 'delivery.read', icon: IconTruck },
-  { label: 'Reports & Analytics', href: '/reports', permission: 'analytics.dashboard', icon: IconChart },
-  { label: 'Sales History', href: '/sales-history', permission: 'analytics.products', icon: IconClock },
+  { label: 'Customer Management', href: '/customers', permission: 'customer.read' },
+  { label: 'Enquiry Management', href: '/enquiries', permission: 'enquiry.read' },
+  { label: 'Quotation Management', href: '/quotations', permission: 'quotation.read' },
+  { label: 'Proforma Invoice', href: '/proforma-invoices', permission: 'proforma.read' },
+  { label: 'Final Invoice', href: '/final-invoices', permission: 'invoice.read' },
+  { label: 'Payment Management', href: '/payments', permission: 'payment.read' },
+  { label: 'Delivery Management', href: '/deliveries', permission: 'delivery.read' },
+  { label: 'Reports & Analytics', href: '/reports', permission: 'analytics.dashboard' },
+  { label: 'Sales History', href: '/sales-history', permission: 'analytics.products' },
   {
     label: 'Admin Console',
     href: '/admin',
     permission: 'settings.manage',
     adminSection: true,
-    icon: IconShield,
-    children: [{ label: 'Appearance', href: '/appearance', permission: 'settings.manage', icon: IconImage }],
+    children: [{ label: 'Appearance', href: '/appearance', permission: 'settings.manage' }],
   },
-  { label: 'Settings', href: '/settings', icon: IconSettings },
+  { label: 'Settings', href: '/settings' },
 ];
 
 /**
@@ -97,6 +70,18 @@ function visibleNav(permissions: string[]): NavEntry[] {
     else result.push(...children.map((child, i) => ({ ...child, adminSection: entry.adminSection && i === 0 })));
   }
   return result;
+}
+
+/** Two-letter text marker for the icon-free collapsed rail, e.g. "Vendor Management" -> "VM". */
+function initialsOf(label: string): string {
+  return label
+    .replace(/&/g, ' ')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join('')
+    .toUpperCase();
 }
 
 const matches = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`);
@@ -121,12 +106,12 @@ export function Sidebar({
   const entries = visibleNav(permissions);
   const primaryRole = user.roles[0] ? roleLabel(user.roles[0]) : 'no role';
 
-  // Desktop collapsed = an icon-only rail. Labels, groups and the profile text
-  // are hidden with `lg:hidden`, so the mobile drawer is unaffected.
+  // Desktop collapsed = a text-only rail of initials. Labels, groups and the
+  // profile text are hidden with `lg:hidden`, so the mobile drawer is unaffected.
   const hideWhenRail = collapsed && 'lg:hidden';
 
   const rowBase =
-    'relative flex h-10 items-center gap-3 rounded-xl px-3 text-[0.92rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator/70 lg:justify-start';
+    'relative flex h-10 items-center gap-3 rounded-xl px-3 text-[0.92rem] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sidebar-indicator/70';
   // The selected page: a solid panel with a gold edge.
   const activeRow =
     'bg-sidebar-active text-white before:absolute before:inset-y-2 before:left-0 before:w-[3px] before:rounded-r before:bg-sidebar-indicator';
@@ -137,11 +122,12 @@ export function Sidebar({
         <div className="fixed inset-0 z-30 bg-sidebar/60 lg:hidden" onClick={() => setMobileOpen(false)} aria-hidden />
       )}
 
+      {/* No overflow clipping here: the profile menu opens over the page. */}
       <aside
         id="sidebar"
         aria-label="Sidebar"
         className={clsx(
-          'fixed inset-y-0 left-0 z-40 flex w-[17rem] max-w-[85vw] shrink-0 flex-col overflow-hidden text-sidebar-ink',
+          'fixed inset-y-0 left-0 z-40 flex w-[17rem] max-w-[85vw] shrink-0 flex-col text-sidebar-ink',
           'bg-[linear-gradient(180deg,rgb(var(--sidebar))_0%,rgb(var(--sidebar))_55%,rgb(var(--sidebar-deep))_100%)]',
           // Desktop: a floating rounded panel inset from the window edge.
           'transition-[width,transform] duration-200 ease-out lg:sticky lg:top-2 lg:z-30 lg:m-2 lg:h-[calc(100vh-1rem)] lg:max-w-none lg:transform-none lg:rounded-2xl lg:shadow-popover',
@@ -149,8 +135,8 @@ export function Sidebar({
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >
-        {/* Admin-chosen image under a solid tint. */}
-        <BackgroundImage src={backgroundUrl} overlayClassName="bg-sidebar/85" className="absolute inset-0" />
+        {/* Admin-chosen image under a solid tint, clipped to the panel's corners. */}
+        <BackgroundImage src={backgroundUrl} overlayClassName="bg-sidebar/85" className="absolute inset-0 rounded-2xl" />
 
         {/* Brand */}
         <div
@@ -235,7 +221,6 @@ export function Sidebar({
               const selfActive = matches(pathname, entry.href);
               const childActive = children.some((child) => matches(pathname, child.href));
               const open = children.length > 0 && !folded[entry.label];
-              const Icon = entry.icon;
 
               return (
                 <li key={entry.href}>
@@ -263,11 +248,16 @@ export function Sidebar({
                             : 'text-sidebar-ink/85 hover:bg-sidebar-hover hover:text-sidebar-strong',
                       )}
                     >
-                      {Icon && (
-                        <span className="flex h-5 w-5 shrink-0 items-center justify-center">
-                          <Icon size={18} />
-                        </span>
-                      )}
+                      {/* Collapsed rail only: a text marker in place of the label. */}
+                      <span
+                        aria-hidden
+                        className={clsx(
+                          'hidden h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-sidebar-surface text-xs font-semibold',
+                          collapsed && 'lg:flex',
+                        )}
+                      >
+                        {initialsOf(entry.label)}
+                      </span>
                       <span className={clsx('min-w-0 flex-1 truncate', hideWhenRail)}>{entry.label}</span>
                     </Link>
 
