@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState, type AnimationEvent, type KeyboardEvent, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import clsx from 'clsx';
-import { IconLogout, IconPencil, IconUser } from './icons';
+import { IconPencil } from './icons';
 import { ProfilePhotoDialog } from './profile-photo-dialog';
 import { UserAvatar } from './user-avatar';
 
@@ -106,8 +106,6 @@ export function AccountMenu({
 
   const itemClass =
     'group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-ink transition-colors hover:bg-surface-muted focus:bg-surface-muted focus:outline-none active:bg-border/60';
-  const itemIconClass =
-    'flex h-8 w-8 items-center justify-center rounded-lg bg-surface-muted text-ink-muted transition-colors group-hover:text-accent';
 
   return (
     <>
@@ -175,15 +173,9 @@ export function AccountMenu({
 
             <div className="p-1.5">
               <Link href="/account" role="menuitem" onClick={() => closeMenu(false)} className={itemClass}>
-                <span aria-hidden className={itemIconClass}>
-                  <IconUser size={16} />
-                </span>
                 My account
               </Link>
               <button type="button" role="menuitem" onClick={openPhotoDialog} className={itemClass}>
-                <span aria-hidden className={itemIconClass}>
-                  <IconPencil size={16} />
-                </span>
                 Change profile photo
               </button>
             </div>
@@ -197,9 +189,6 @@ export function AccountMenu({
                   role="menuitem"
                   className="group flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium text-danger transition-colors hover:bg-danger-subtle focus:bg-danger-subtle focus:outline-none active:bg-danger-subtle/80"
                 >
-                  <span aria-hidden className="flex h-8 w-8 items-center justify-center rounded-lg bg-danger-subtle text-danger">
-                    <IconLogout size={16} />
-                  </span>
                   Sign out
                 </button>
               </form>
