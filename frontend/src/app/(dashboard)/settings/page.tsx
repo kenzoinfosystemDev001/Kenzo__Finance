@@ -4,6 +4,9 @@ import { getCurrentUser } from '@/lib/auth-actions';
 import { setStockTrackingAction } from '@/lib/inventory-actions';
 import type { AppSetting, FinalInvoiceSettings, PaymentSettings, ProformaSettings, QuotationSettings } from '@/lib/types';
 import { PageHeader, SectionCard } from '@/components/ui';
+import { cookies } from 'next/headers';
+import { parseThemeId, THEME_COOKIE } from '@/lib/themes';
+import { ThemePicker } from './theme-picker';
 import { QuotationSettingsPanel } from './quotation-settings';
 import { ProformaSettingsPanel } from './proforma-settings';
 import { FinalInvoiceSettingsPanel } from './final-invoice-settings';
@@ -54,6 +57,13 @@ export default async function SettingsPage() {
       <PageHeader
         title="Settings"
       />
+
+      <SectionCard
+        title="Theme"
+        description="Choose how the application looks. Preview a theme before you apply it."
+      >
+        <ThemePicker initialTheme={parseThemeId((await cookies()).get(THEME_COOKIE)?.value)} />
+      </SectionCard>
 
       <SectionCard
         title="Inventory"
