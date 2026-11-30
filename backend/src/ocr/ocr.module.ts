@@ -6,6 +6,7 @@ import { StubOcrProvider } from './providers/stub-ocr.provider';
 import { GoogleVisionOcrProvider } from './providers/google-vision-ocr.provider';
 import { TesseractOcrProvider } from './providers/tesseract-ocr.provider';
 import { OCR_PROVIDER_TOKEN, type OcrProvider } from './ocr-provider.interface';
+import { PdfAwareOcrProvider } from './pdf-ocr.provider';
 import { StorageModule } from '../storage/storage.module';
 import { DocumentsModule } from '../documents/documents.module';
 
@@ -29,13 +30,14 @@ import { DocumentsModule } from '../documents/documents.module';
         tesseract: TesseractOcrProvider,
       ): OcrProvider => {
         const configured = configService.get<string>('OCR_PROVIDER', 'stub');
+        // Every provider reads PDFs through the same page handling.
         switch (configured) {
           case 'stub':
-            return stub;
+            return new PdfAwareOcrProvider(stub);
           case 'tesseract':
-            return tesseract;
+            return new PdfAwareOcrProvider(tesseract);
           case 'google-vision':
-            return googleVision;
+            return new PdfAwareOcrProvider(googleVision);
           default:
             throw new Error(
               `OCR_PROVIDER="${configured}" is not implemented. ` +
