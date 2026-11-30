@@ -10,6 +10,22 @@ import type {
 } from '../storage-driver.interface';
 
 /**
+ * The Cloudinary SDK reports failures as plain objects such as
+ * `{ message, http_code }`, which `String()` turns into "[object Object]".
+ * Keep the real message and HTTP status so the server log says why it failed.
+ */
+export function describeCloudinaryError(error: unknown): string {
+  if (error && typeof error === 'object') {
+    const { message, http_code } = error as { message?: unknown; http_code?: unknown };
+    const text = typeof message === 'string' && message.length > 0 ? message : JSON.stringify(error);
+    return typeof http_code === 'number'
+      ? `Cloudinary upload failed (HTTP ${http_code}): ${text}`
+      : `Cloudinary upload failed: ${text}`;
+  }
+  return `Cloudinary upload failed: ${String(error ?? 'no response')}`;
+}
+
+/**
  * Cloudinary-backed document storage.
  *
  * Chosen for hosts with an ephemeral filesystem (Render, Railway, Heroku),
@@ -119,11 +135,7 @@ export class CloudinaryStorageDriver implements StorageDriver {
           },
           (error, uploaded) => {
             if (error || !uploaded) {
-              reject(
-                error instanceof Error
-                  ? error
-                  : new Error(String(error ?? 'Cloudinary upload failed')),
-              );
+              reject(error instanceof Error ? error : new Error(describeCloudinaryError(error)));
               return;
             }
             resolve({
